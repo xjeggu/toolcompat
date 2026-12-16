@@ -40,7 +40,7 @@
   <main>
     <h1>toolcompat compatibility matrix</h1>
     <p class="lead">Each schema from the corpus is sent to the real provider APIs twice: as written in the original schema and after toolcompat converts it for the target. A check mark means the API accepted the tool definition for a forced tool call. Every result comes from a live request.</p>
-    <div class="meta">24 of 36 converted schemas accepted &middot; 12 not verified &middot; generated 2026-12-16T09:40:35.328Z</div>
+    <div class="meta">36 of 36 converted schemas accepted &middot; generated 2026-12-16T09:56:30.219Z</div>
     <div class="table-wrap">
       <table>
         <thead>
@@ -59,7 +59,7 @@
         </td>
         <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>tools.0.custom: For &#39;object&#39; type, &#39;additionalProperties: true&#39; is not supported. Please set &#39;additionalProperties&#39; to false</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">1 change</div></td>
         <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>Invalid JSON payload received. Unknown name &quot;additionalProperties&quot; at &#39;tools[0].function_declarations[0].parameters&#39;: Cannot find field.</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">1 change</div></td>
-        <td><div class="line"><span class="badge muted">? original not verified</span></div><details><summary>provider error</summary><code>You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.</code></details><div class="line"><span class="badge muted">? converted not verified</span></div><details><summary>provider error</summary><code>You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.</code></details><div class="changes">1 change</div></td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>Invalid schema for function &#39;probe&#39;: In context=(), &#39;additionalProperties&#39; is required to be supplied and to be false.</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">1 change</div></td>
       </tr>
       <tr>
         <td class="schema">
@@ -68,7 +68,7 @@
         </td>
         <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>tools.0.custom: For &#39;object&#39; type, &#39;additionalProperties&#39; must be explicitly set to false</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">1 change</div></td>
         <td><div class="line"><span class="badge ok">&#10003; original accepted</span></div><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">2 changes</div></td>
-        <td><div class="line"><span class="badge muted">? original not verified</span></div><details><summary>provider error</summary><code>You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.</code></details><div class="line"><span class="badge muted">? converted not verified</span></div><details><summary>provider error</summary><code>You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.</code></details><div class="changes">1 change</div></td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>Invalid schema for function &#39;probe&#39;: In context=(), &#39;additionalProperties&#39; is required to be supplied and to be false.</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">1 change</div></td>
       </tr>
       <tr>
         <td class="schema">
@@ -77,7 +77,7 @@
         </td>
         <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>tools.0.custom: For &#39;object&#39; type, &#39;additionalProperties&#39; must be explicitly set to false</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">1 change</div></td>
         <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>Invalid JSON payload received. Unknown name &quot;const&quot; at &#39;tools[0].function_declarations[0].parameters.properties[0].value&#39;: Cannot find field.</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">1 change</div></td>
-        <td><div class="line"><span class="badge muted">? original not verified</span></div><details><summary>provider error</summary><code>You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.</code></details><div class="line"><span class="badge muted">? converted not verified</span></div><details><summary>provider error</summary><code>You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.</code></details><div class="changes">1 change</div></td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>Invalid schema for function &#39;probe&#39;: In context=(), &#39;additionalProperties&#39; is required to be supplied and to be false.</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">1 change</div></td>
       </tr>
       <tr>
         <td class="schema">
@@ -86,7 +86,7 @@
         </td>
         <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>tools.0.custom: For &#39;object&#39; type, &#39;additionalProperties&#39; must be explicitly set to false</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">4 changes</div></td>
         <td><div class="line"><span class="badge ok">&#10003; original accepted</span></div><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">5 changes</div></td>
-        <td><div class="line"><span class="badge muted">? original not verified</span></div><details><summary>provider error</summary><code>You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.</code></details><div class="line"><span class="badge muted">? converted not verified</span></div><details><summary>provider error</summary><code>You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.</code></details><div class="changes">1 change</div></td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>Invalid schema for function &#39;probe&#39;: In context=(), &#39;additionalProperties&#39; is required to be supplied and to be false.</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">1 change</div></td>
       </tr>
       <tr>
         <td class="schema">
@@ -95,7 +95,7 @@
         </td>
         <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>tools.0.custom: For &#39;object&#39; type, &#39;additionalProperties&#39; must be explicitly set to false</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">3 changes</div></td>
         <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>Invalid JSON payload received. Unknown name &quot;additionalProperties&quot; at &#39;tools[0].function_declarations[0].parameters.properties[0].value&#39;: Cannot find field.</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">2 changes</div></td>
-        <td><div class="line"><span class="badge muted">? original not verified</span></div><details><summary>provider error</summary><code>You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.</code></details><div class="line"><span class="badge muted">? converted not verified</span></div><details><summary>provider error</summary><code>You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.</code></details><div class="changes">4 changes</div></td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>Invalid schema for function &#39;probe&#39;: In context=(), &#39;additionalProperties&#39; is required to be supplied and to be false.</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">4 changes</div></td>
       </tr>
       <tr>
         <td class="schema">
@@ -104,7 +104,7 @@
         </td>
         <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>tools.0.custom: For &#39;object&#39; type, &#39;additionalProperties&#39; must be explicitly set to false</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">1 change</div></td>
         <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>Invalid JSON payload received. Unknown name &quot;type&quot; at &#39;tools[0].function_declarations[0].parameters.properties[0].value&#39;: Proto field is not repeating, cannot start list.</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">1 change</div></td>
-        <td><div class="line"><span class="badge muted">? original not verified</span></div><details><summary>provider error</summary><code>You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.</code></details><div class="line"><span class="badge muted">? converted not verified</span></div><details><summary>provider error</summary><code>You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.</code></details><div class="changes">1 change</div></td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>Invalid schema for function &#39;probe&#39;: In context=(), &#39;additionalProperties&#39; is required to be supplied and to be false.</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">1 change</div></td>
       </tr>
       <tr>
         <td class="schema">
@@ -113,7 +113,7 @@
         </td>
         <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>tools.0.custom: For &#39;object&#39; type, &#39;additionalProperties&#39; must be explicitly set to false</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">2 changes</div></td>
         <td><div class="line"><span class="badge ok">&#10003; original accepted</span></div><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">0 changes</div></td>
-        <td><div class="line"><span class="badge muted">? original not verified</span></div><details><summary>provider error</summary><code>You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.</code></details><div class="line"><span class="badge muted">? converted not verified</span></div><details><summary>provider error</summary><code>You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.</code></details><div class="changes">6 changes</div></td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>Invalid schema for function &#39;probe&#39;: In context=(), &#39;additionalProperties&#39; is required to be supplied and to be false.</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">6 changes</div></td>
       </tr>
       <tr>
         <td class="schema">
@@ -122,7 +122,7 @@
         </td>
         <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>tools.0.custom: For &#39;object&#39; type, &#39;additionalProperties&#39; must be explicitly set to false</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">1 change</div></td>
         <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>Invalid JSON payload received. Unknown name &quot;type&quot; at &#39;tools[0].function_declarations[0].parameters.properties[0].value&#39;: Proto field is not repeating, cannot start list.</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">1 change</div></td>
-        <td><div class="line"><span class="badge muted">? original not verified</span></div><details><summary>provider error</summary><code>You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.</code></details><div class="line"><span class="badge muted">? converted not verified</span></div><details><summary>provider error</summary><code>You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.</code></details><div class="changes">1 change</div></td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>Invalid schema for function &#39;probe&#39;: In context=(), &#39;additionalProperties&#39; is required to be supplied and to be false.</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">1 change</div></td>
       </tr>
       <tr>
         <td class="schema">
@@ -131,7 +131,7 @@
         </td>
         <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>tools.0.custom: For &#39;object&#39; type, &#39;additionalProperties&#39; must be explicitly set to false</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">2 changes</div></td>
         <td><div class="line"><span class="badge ok">&#10003; original accepted</span></div><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">2 changes</div></td>
-        <td><div class="line"><span class="badge muted">? original not verified</span></div><details><summary>provider error</summary><code>You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.</code></details><div class="line"><span class="badge muted">? converted not verified</span></div><details><summary>provider error</summary><code>You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.</code></details><div class="changes">1 change</div></td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>Invalid schema for function &#39;probe&#39;: In context=(), &#39;additionalProperties&#39; is required to be supplied and to be false.</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">2 changes</div></td>
       </tr>
       <tr>
         <td class="schema">
@@ -140,7 +140,7 @@
         </td>
         <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>tools.0.custom: For &#39;object&#39; type, &#39;additionalProperties&#39; must be explicitly set to false</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">1 change</div></td>
         <td><div class="line"><span class="badge ok">&#10003; original accepted</span></div><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">0 changes</div></td>
-        <td><div class="line"><span class="badge muted">? original not verified</span></div><details><summary>provider error</summary><code>You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.</code></details><div class="line"><span class="badge muted">? converted not verified</span></div><details><summary>provider error</summary><code>You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.</code></details><div class="changes">3 changes</div></td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>Invalid schema for function &#39;probe&#39;: In context=(), &#39;additionalProperties&#39; is required to be supplied and to be false.</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">3 changes</div></td>
       </tr>
       <tr>
         <td class="schema">
@@ -149,7 +149,7 @@
         </td>
         <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>tools.0.custom: For &#39;object&#39; type, &#39;additionalProperties&#39; must be explicitly set to false</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">6 changes</div></td>
         <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>Invalid JSON payload received. Unknown name &quot;$schema&quot; at &#39;tools[0].function_declarations[0].parameters&#39;: Cannot find field. Invalid JSON payload received. Unknown name &quot;$defs&quot; at &#39;tools[0].function_declarations[0].parameters&#39;: Cannot find field. Invalid JSON payload received. Unknown name &quot;$ref&quot; at &#39;tools[0].function_declarations[0].parameters.properties[0].value&#39;: Cannot find field.</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">4 changes</div></td>
-        <td><div class="line"><span class="badge muted">? original not verified</span></div><details><summary>provider error</summary><code>You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.</code></details><div class="line"><span class="badge muted">? converted not verified</span></div><details><summary>provider error</summary><code>You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.</code></details><div class="changes">6 changes</div></td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>Invalid schema for function &#39;probe&#39;: In context=(), &#39;additionalProperties&#39; is required to be supplied and to be false.</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">6 changes</div></td>
       </tr>
       <tr>
         <td class="schema">
@@ -158,7 +158,7 @@
         </td>
         <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>tools.0.custom: For &#39;object&#39; type, &#39;additionalProperties&#39; must be explicitly set to false</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">2 changes</div></td>
         <td><div class="line"><span class="badge ok">&#10003; original accepted</span></div><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">1 change</div></td>
-        <td><div class="line"><span class="badge muted">? original not verified</span></div><details><summary>provider error</summary><code>You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.</code></details><div class="line"><span class="badge muted">? converted not verified</span></div><details><summary>provider error</summary><code>You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/.</code></details><div class="changes">1 change</div></td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>Invalid schema for function &#39;probe&#39;: In context=(), &#39;additionalProperties&#39; is required to be supplied and to be false.</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">2 changes</div></td>
       </tr>
         </tbody>
       </table>

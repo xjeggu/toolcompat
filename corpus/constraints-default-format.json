@@ -10,8 +10,8 @@
         "description": "User name",
         "minLength": 1,
         "maxLength": 50,
-        "pattern": "^[a-z]+$",
-        "default": "bob",
+        "pattern": "^[0-9a-f-]+$",
+        "default": "123e4567-e89b-12d3-a456-426614174000",
         "format": "uuid"
       }
     },

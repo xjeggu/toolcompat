@@ -9,7 +9,7 @@
 Each provider accepts a different subset of JSON Schema:
 
 - **Gemini** rejects `anyOf` next to other keywords, `$ref`/`$defs`, type arrays like `["string", "null"]`, `default` values and empty objects, and Google AI and Vertex differ from each other.
-- **OpenAI strict mode** requires `additionalProperties: false`, every property in `required`, and optional fields expressed as nullable.
+- **OpenAI strict mode** requires `additionalProperties: false`, every property in `required`, and optional fields expressed as nullable. It rejects `oneOf` and accepts only a small set of formats.
 - **Anthropic** strict tools require `additionalProperties: false`, reject top-level combinators, and do not enforce numeric, string or array constraints.
 
 So schemas from MCP servers, Pydantic or Zod break as soon as you switch models, and every framework ships its own partial patch.

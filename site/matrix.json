@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-16T09:40:35.328Z",
+  "generatedAt": "2026-12-16T09:56:30.219Z",
   "models": {
     "openai-strict": "gpt-4.1-mini",
     "anthropic": "claude-haiku-4-5-20251001",
@@ -46,14 +46,13 @@
           "model": "gpt-4.1-mini",
           "changes": 1,
           "before": {
-            "status": "unavailable",
-            "httpStatus": 429,
-            "error": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "Invalid schema for function 'probe': In context=(), 'additionalProperties' is required to be supplied and to be false."
           },
           "after": {
-            "status": "unavailable",
-            "httpStatus": 429,
-            "error": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+            "status": "accepted",
+            "httpStatus": 200
           }
         }
       }
@@ -92,14 +91,13 @@
           "model": "gpt-4.1-mini",
           "changes": 1,
           "before": {
-            "status": "unavailable",
-            "httpStatus": 429,
-            "error": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "Invalid schema for function 'probe': In context=(), 'additionalProperties' is required to be supplied and to be false."
           },
           "after": {
-            "status": "unavailable",
-            "httpStatus": 429,
-            "error": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+            "status": "accepted",
+            "httpStatus": 200
           }
         }
       }
@@ -139,14 +137,13 @@
           "model": "gpt-4.1-mini",
           "changes": 1,
           "before": {
-            "status": "unavailable",
-            "httpStatus": 429,
-            "error": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "Invalid schema for function 'probe': In context=(), 'additionalProperties' is required to be supplied and to be false."
           },
           "after": {
-            "status": "unavailable",
-            "httpStatus": 429,
-            "error": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+            "status": "accepted",
+            "httpStatus": 200
           }
         }
       }
@@ -185,14 +182,13 @@
           "model": "gpt-4.1-mini",
           "changes": 1,
           "before": {
-            "status": "unavailable",
-            "httpStatus": 429,
-            "error": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "Invalid schema for function 'probe': In context=(), 'additionalProperties' is required to be supplied and to be false."
           },
           "after": {
-            "status": "unavailable",
-            "httpStatus": 429,
-            "error": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+            "status": "accepted",
+            "httpStatus": 200
           }
         }
       }
@@ -232,14 +228,13 @@
           "model": "gpt-4.1-mini",
           "changes": 4,
           "before": {
-            "status": "unavailable",
-            "httpStatus": 429,
-            "error": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "Invalid schema for function 'probe': In context=(), 'additionalProperties' is required to be supplied and to be false."
           },
           "after": {
-            "status": "unavailable",
-            "httpStatus": 429,
-            "error": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+            "status": "accepted",
+            "httpStatus": 200
           }
         }
       }
@@ -279,14 +274,13 @@
           "model": "gpt-4.1-mini",
           "changes": 1,
           "before": {
-            "status": "unavailable",
-            "httpStatus": 429,
-            "error": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "Invalid schema for function 'probe': In context=(), 'additionalProperties' is required to be supplied and to be false."
           },
           "after": {
-            "status": "unavailable",
-            "httpStatus": 429,
-            "error": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+            "status": "accepted",
+            "httpStatus": 200
           }
         }
       }
@@ -325,14 +319,13 @@
           "model": "gpt-4.1-mini",
           "changes": 6,
           "before": {
-            "status": "unavailable",
-            "httpStatus": 429,
-            "error": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "Invalid schema for function 'probe': In context=(), 'additionalProperties' is required to be supplied and to be false."
           },
           "after": {
-            "status": "unavailable",
-            "httpStatus": 429,
-            "error": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+            "status": "accepted",
+            "httpStatus": 200
           }
         }
       }
@@ -372,14 +365,13 @@
           "model": "gpt-4.1-mini",
           "changes": 1,
           "before": {
-            "status": "unavailable",
-            "httpStatus": 429,
-            "error": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "Invalid schema for function 'probe': In context=(), 'additionalProperties' is required to be supplied and to be false."
           },
           "after": {
-            "status": "unavailable",
-            "httpStatus": 429,
-            "error": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+            "status": "accepted",
+            "httpStatus": 200
           }
         }
       }
@@ -416,16 +408,15 @@
         },
         "openai-strict": {
           "model": "gpt-4.1-mini",
-          "changes": 1,
+          "changes": 2,
           "before": {
-            "status": "unavailable",
-            "httpStatus": 429,
-            "error": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "Invalid schema for function 'probe': In context=(), 'additionalProperties' is required to be supplied and to be false."
           },
           "after": {
-            "status": "unavailable",
-            "httpStatus": 429,
-            "error": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+            "status": "accepted",
+            "httpStatus": 200
           }
         }
       }
@@ -464,14 +455,13 @@
           "model": "gpt-4.1-mini",
           "changes": 3,
           "before": {
-            "status": "unavailable",
-            "httpStatus": 429,
-            "error": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "Invalid schema for function 'probe': In context=(), 'additionalProperties' is required to be supplied and to be false."
           },
           "after": {
-            "status": "unavailable",
-            "httpStatus": 429,
-            "error": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+            "status": "accepted",
+            "httpStatus": 200
           }
         }
       }
@@ -511,14 +501,13 @@
           "model": "gpt-4.1-mini",
           "changes": 6,
           "before": {
-            "status": "unavailable",
-            "httpStatus": 429,
-            "error": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "Invalid schema for function 'probe': In context=(), 'additionalProperties' is required to be supplied and to be false."
           },
           "after": {
-            "status": "unavailable",
-            "httpStatus": 429,
-            "error": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+            "status": "accepted",
+            "httpStatus": 200
           }
         }
       }
@@ -555,16 +544,15 @@
         },
         "openai-strict": {
           "model": "gpt-4.1-mini",
-          "changes": 1,
+          "changes": 2,
           "before": {
-            "status": "unavailable",
-            "httpStatus": 429,
-            "error": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "Invalid schema for function 'probe': In context=(), 'additionalProperties' is required to be supplied and to be false."
           },
           "after": {
-            "status": "unavailable",
-            "httpStatus": 429,
-            "error": "You have no credits remaining. Add credits to continue using the API at https://platform.openai.com/settings/organization/billing/."
+            "status": "accepted",
+            "httpStatus": 200
           }
         }
       }

@@ -9,6 +9,7 @@
 - Python package with the same rules, mapping and tests.
 - Anthropic strict tool target (TypeScript and Python, also in the MCP adapter): moves constraints that strict tools do not enforce into descriptions, sets `additionalProperties: false`, converts `oneOf` to `anyOf`, and requires an object root.
 - Schema corpus (`corpus/`), live API verification script (`npm run matrix`) and generated compatibility matrix page (`npm run site`, `site/index.html`), deployed to GitHub Pages by `.github/workflows/matrix.yml`.
+- OpenAI strict target: convert `oneOf` to `anyOf` and move formats outside its supported list into descriptions. Found by live API verification.
 
 ## v0.1.0 (2026-12-14)
 

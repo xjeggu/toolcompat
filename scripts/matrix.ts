@@ -126,7 +126,6 @@ async function post(
 ): Promise<ProbeResult> {
   const payload = JSON.stringify(body);
   const retryable = new Set([429, 500, 502, 503, 504]);
-  const noCredit = /no credits|credits remaining|insufficient_quota/i;
   const maxAttempts = 5;
   let lastError = "";
 
@@ -168,9 +167,6 @@ async function post(
     }
     if (response.status === 400 || response.status === 422) {
       return { status: "rejected", httpStatus: response.status, error: message };
-    }
-    if (response.status === 429 && noCredit.test(message)) {
-      return { status: "unavailable", httpStatus: response.status, error: message };
     }
     if (retryable.has(response.status)) {
       if (attempt < maxAttempts - 1) {
