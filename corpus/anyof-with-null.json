@@ -1,0 +1,15 @@
+{
+  "id": "anyof-with-null",
+  "title": "anyOf with a null branch",
+  "description": "A property that is either a string or null, with a description next to anyOf.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "label": {
+        "description": "Optional label",
+        "anyOf": [{ "type": "string" }, { "type": "null" }]
+      }
+    },
+    "required": ["label"]
+  }
+}

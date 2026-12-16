@@ -1,0 +1,15 @@
+{
+  "id": "oneof-choice",
+  "title": "oneOf choice",
+  "description": "A property that accepts a string or an integer, described with oneOf.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "description": "User ID",
+        "oneOf": [{ "type": "string" }, { "type": "integer" }]
+      }
+    },
+    "required": ["id"]
+  }
+}

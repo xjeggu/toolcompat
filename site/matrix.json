@@ -1,0 +1,561 @@
+{
+  "generatedAt": "2026-12-16T09:56:30.219Z",
+  "models": {
+    "openai-strict": "gpt-4.1-mini",
+    "anthropic": "claude-haiku-4-5-20251001",
+    "gemini": "gemini-3.5-flash-lite"
+  },
+  "targets": [
+    "anthropic",
+    "gemini",
+    "openai-strict"
+  ],
+  "rows": [
+    {
+      "id": "additional-properties",
+      "title": "Open object (additionalProperties: true)",
+      "description": "An object that explicitly allows extra properties.",
+      "results": {
+        "anthropic": {
+          "model": "claude-haiku-4-5-20251001",
+          "changes": 1,
+          "before": {
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "tools.0.custom: For 'object' type, 'additionalProperties: true' is not supported. Please set 'additionalProperties' to false"
+          },
+          "after": {
+            "status": "accepted",
+            "httpStatus": 200
+          }
+        },
+        "gemini": {
+          "model": "gemini-3.5-flash-lite",
+          "changes": 1,
+          "before": {
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "Invalid JSON payload received. Unknown name \"additionalProperties\" at 'tools[0].function_declarations[0].parameters': Cannot find field."
+          },
+          "after": {
+            "status": "accepted",
+            "httpStatus": 200
+          }
+        },
+        "openai-strict": {
+          "model": "gpt-4.1-mini",
+          "changes": 1,
+          "before": {
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "Invalid schema for function 'probe': In context=(), 'additionalProperties' is required to be supplied and to be false."
+          },
+          "after": {
+            "status": "accepted",
+            "httpStatus": 200
+          }
+        }
+      }
+    },
+    {
+      "id": "anyof-with-null",
+      "title": "anyOf with a null branch",
+      "description": "A property that is either a string or null, with a description next to anyOf.",
+      "results": {
+        "anthropic": {
+          "model": "claude-haiku-4-5-20251001",
+          "changes": 1,
+          "before": {
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "tools.0.custom: For 'object' type, 'additionalProperties' must be explicitly set to false"
+          },
+          "after": {
+            "status": "accepted",
+            "httpStatus": 200
+          }
+        },
+        "gemini": {
+          "model": "gemini-3.5-flash-lite",
+          "changes": 2,
+          "before": {
+            "status": "accepted",
+            "httpStatus": 200
+          },
+          "after": {
+            "status": "accepted",
+            "httpStatus": 200
+          }
+        },
+        "openai-strict": {
+          "model": "gpt-4.1-mini",
+          "changes": 1,
+          "before": {
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "Invalid schema for function 'probe': In context=(), 'additionalProperties' is required to be supplied and to be false."
+          },
+          "after": {
+            "status": "accepted",
+            "httpStatus": 200
+          }
+        }
+      }
+    },
+    {
+      "id": "const-single-value",
+      "title": "const value",
+      "description": "A string property with a fixed const value.",
+      "results": {
+        "anthropic": {
+          "model": "claude-haiku-4-5-20251001",
+          "changes": 1,
+          "before": {
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "tools.0.custom: For 'object' type, 'additionalProperties' must be explicitly set to false"
+          },
+          "after": {
+            "status": "accepted",
+            "httpStatus": 200
+          }
+        },
+        "gemini": {
+          "model": "gemini-3.5-flash-lite",
+          "changes": 1,
+          "before": {
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "Invalid JSON payload received. Unknown name \"const\" at 'tools[0].function_declarations[0].parameters.properties[0].value': Cannot find field."
+          },
+          "after": {
+            "status": "accepted",
+            "httpStatus": 200
+          }
+        },
+        "openai-strict": {
+          "model": "gpt-4.1-mini",
+          "changes": 1,
+          "before": {
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "Invalid schema for function 'probe': In context=(), 'additionalProperties' is required to be supplied and to be false."
+          },
+          "after": {
+            "status": "accepted",
+            "httpStatus": 200
+          }
+        }
+      }
+    },
+    {
+      "id": "constraints-default-format",
+      "title": "Constraints, default and format",
+      "description": "A string with minLength, pattern, default and format, which providers handle differently.",
+      "results": {
+        "anthropic": {
+          "model": "claude-haiku-4-5-20251001",
+          "changes": 4,
+          "before": {
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "tools.0.custom: For 'object' type, 'additionalProperties' must be explicitly set to false"
+          },
+          "after": {
+            "status": "accepted",
+            "httpStatus": 200
+          }
+        },
+        "gemini": {
+          "model": "gemini-3.5-flash-lite",
+          "changes": 5,
+          "before": {
+            "status": "accepted",
+            "httpStatus": 200
+          },
+          "after": {
+            "status": "accepted",
+            "httpStatus": 200
+          }
+        },
+        "openai-strict": {
+          "model": "gpt-4.1-mini",
+          "changes": 1,
+          "before": {
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "Invalid schema for function 'probe': In context=(), 'additionalProperties' is required to be supplied and to be false."
+          },
+          "after": {
+            "status": "accepted",
+            "httpStatus": 200
+          }
+        }
+      }
+    },
+    {
+      "id": "empty-object",
+      "title": "Free-form object",
+      "description": "An object property without fixed properties.",
+      "results": {
+        "anthropic": {
+          "model": "claude-haiku-4-5-20251001",
+          "changes": 3,
+          "before": {
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "tools.0.custom: For 'object' type, 'additionalProperties' must be explicitly set to false"
+          },
+          "after": {
+            "status": "accepted",
+            "httpStatus": 200
+          }
+        },
+        "gemini": {
+          "model": "gemini-3.5-flash-lite",
+          "changes": 2,
+          "before": {
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "Invalid JSON payload received. Unknown name \"additionalProperties\" at 'tools[0].function_declarations[0].parameters.properties[0].value': Cannot find field."
+          },
+          "after": {
+            "status": "accepted",
+            "httpStatus": 200
+          }
+        },
+        "openai-strict": {
+          "model": "gpt-4.1-mini",
+          "changes": 4,
+          "before": {
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "Invalid schema for function 'probe': In context=(), 'additionalProperties' is required to be supplied and to be false."
+          },
+          "after": {
+            "status": "accepted",
+            "httpStatus": 200
+          }
+        }
+      }
+    },
+    {
+      "id": "multi-type-array",
+      "title": "Type array with multiple types",
+      "description": "A property typed as [\"string\", \"number\"].",
+      "results": {
+        "anthropic": {
+          "model": "claude-haiku-4-5-20251001",
+          "changes": 1,
+          "before": {
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "tools.0.custom: For 'object' type, 'additionalProperties' must be explicitly set to false"
+          },
+          "after": {
+            "status": "accepted",
+            "httpStatus": 200
+          }
+        },
+        "gemini": {
+          "model": "gemini-3.5-flash-lite",
+          "changes": 1,
+          "before": {
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "Invalid JSON payload received. Unknown name \"type\" at 'tools[0].function_declarations[0].parameters.properties[0].value': Proto field is not repeating, cannot start list."
+          },
+          "after": {
+            "status": "accepted",
+            "httpStatus": 200
+          }
+        },
+        "openai-strict": {
+          "model": "gpt-4.1-mini",
+          "changes": 1,
+          "before": {
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "Invalid schema for function 'probe': In context=(), 'additionalProperties' is required to be supplied and to be false."
+          },
+          "after": {
+            "status": "accepted",
+            "httpStatus": 200
+          }
+        }
+      }
+    },
+    {
+      "id": "nested-optional",
+      "title": "Nested object with optional fields",
+      "description": "An optional nested object whose inner property is optional too.",
+      "results": {
+        "anthropic": {
+          "model": "claude-haiku-4-5-20251001",
+          "changes": 2,
+          "before": {
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "tools.0.custom: For 'object' type, 'additionalProperties' must be explicitly set to false"
+          },
+          "after": {
+            "status": "accepted",
+            "httpStatus": 200
+          }
+        },
+        "gemini": {
+          "model": "gemini-3.5-flash-lite",
+          "changes": 0,
+          "before": {
+            "status": "accepted",
+            "httpStatus": 200
+          },
+          "after": {
+            "status": "accepted",
+            "httpStatus": 200
+          }
+        },
+        "openai-strict": {
+          "model": "gpt-4.1-mini",
+          "changes": 6,
+          "before": {
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "Invalid schema for function 'probe': In context=(), 'additionalProperties' is required to be supplied and to be false."
+          },
+          "after": {
+            "status": "accepted",
+            "httpStatus": 200
+          }
+        }
+      }
+    },
+    {
+      "id": "nullable-type-array",
+      "title": "Type array with null",
+      "description": "A property typed as [\"string\", \"null\"].",
+      "results": {
+        "anthropic": {
+          "model": "claude-haiku-4-5-20251001",
+          "changes": 1,
+          "before": {
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "tools.0.custom: For 'object' type, 'additionalProperties' must be explicitly set to false"
+          },
+          "after": {
+            "status": "accepted",
+            "httpStatus": 200
+          }
+        },
+        "gemini": {
+          "model": "gemini-3.5-flash-lite",
+          "changes": 1,
+          "before": {
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "Invalid JSON payload received. Unknown name \"type\" at 'tools[0].function_declarations[0].parameters.properties[0].value': Proto field is not repeating, cannot start list."
+          },
+          "after": {
+            "status": "accepted",
+            "httpStatus": 200
+          }
+        },
+        "openai-strict": {
+          "model": "gpt-4.1-mini",
+          "changes": 1,
+          "before": {
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "Invalid schema for function 'probe': In context=(), 'additionalProperties' is required to be supplied and to be false."
+          },
+          "after": {
+            "status": "accepted",
+            "httpStatus": 200
+          }
+        }
+      }
+    },
+    {
+      "id": "oneof-choice",
+      "title": "oneOf choice",
+      "description": "A property that accepts a string or an integer, described with oneOf.",
+      "results": {
+        "anthropic": {
+          "model": "claude-haiku-4-5-20251001",
+          "changes": 2,
+          "before": {
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "tools.0.custom: For 'object' type, 'additionalProperties' must be explicitly set to false"
+          },
+          "after": {
+            "status": "accepted",
+            "httpStatus": 200
+          }
+        },
+        "gemini": {
+          "model": "gemini-3.5-flash-lite",
+          "changes": 2,
+          "before": {
+            "status": "accepted",
+            "httpStatus": 200
+          },
+          "after": {
+            "status": "accepted",
+            "httpStatus": 200
+          }
+        },
+        "openai-strict": {
+          "model": "gpt-4.1-mini",
+          "changes": 2,
+          "before": {
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "Invalid schema for function 'probe': In context=(), 'additionalProperties' is required to be supplied and to be false."
+          },
+          "after": {
+            "status": "accepted",
+            "httpStatus": 200
+          }
+        }
+      }
+    },
+    {
+      "id": "optional-field",
+      "title": "Optional field",
+      "description": "An object with an optional property that is missing from required.",
+      "results": {
+        "anthropic": {
+          "model": "claude-haiku-4-5-20251001",
+          "changes": 1,
+          "before": {
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "tools.0.custom: For 'object' type, 'additionalProperties' must be explicitly set to false"
+          },
+          "after": {
+            "status": "accepted",
+            "httpStatus": 200
+          }
+        },
+        "gemini": {
+          "model": "gemini-3.5-flash-lite",
+          "changes": 0,
+          "before": {
+            "status": "accepted",
+            "httpStatus": 200
+          },
+          "after": {
+            "status": "accepted",
+            "httpStatus": 200
+          }
+        },
+        "openai-strict": {
+          "model": "gpt-4.1-mini",
+          "changes": 3,
+          "before": {
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "Invalid schema for function 'probe': In context=(), 'additionalProperties' is required to be supplied and to be false."
+          },
+          "after": {
+            "status": "accepted",
+            "httpStatus": 200
+          }
+        }
+      }
+    },
+    {
+      "id": "ref-defs",
+      "title": "Local $ref and $defs",
+      "description": "A property that references a definition in $defs, plus a $schema declaration.",
+      "results": {
+        "anthropic": {
+          "model": "claude-haiku-4-5-20251001",
+          "changes": 6,
+          "before": {
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "tools.0.custom: For 'object' type, 'additionalProperties' must be explicitly set to false"
+          },
+          "after": {
+            "status": "accepted",
+            "httpStatus": 200
+          }
+        },
+        "gemini": {
+          "model": "gemini-3.5-flash-lite",
+          "changes": 4,
+          "before": {
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "Invalid JSON payload received. Unknown name \"$schema\" at 'tools[0].function_declarations[0].parameters': Cannot find field. Invalid JSON payload received. Unknown name \"$defs\" at 'tools[0].function_declarations[0].parameters': Cannot find field. Invalid JSON payload received. Unknown name \"$ref\" at 'tools[0].function_declarations[0].parameters.properties[0].value': Cannot find field."
+          },
+          "after": {
+            "status": "accepted",
+            "httpStatus": 200
+          }
+        },
+        "openai-strict": {
+          "model": "gpt-4.1-mini",
+          "changes": 6,
+          "before": {
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "Invalid schema for function 'probe': In context=(), 'additionalProperties' is required to be supplied and to be false."
+          },
+          "after": {
+            "status": "accepted",
+            "httpStatus": 200
+          }
+        }
+      }
+    },
+    {
+      "id": "unsupported-format",
+      "title": "Format not supported by strict tools",
+      "description": "A string with the uri-template format, which Anthropic strict tools do not support.",
+      "results": {
+        "anthropic": {
+          "model": "claude-haiku-4-5-20251001",
+          "changes": 2,
+          "before": {
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "tools.0.custom: For 'object' type, 'additionalProperties' must be explicitly set to false"
+          },
+          "after": {
+            "status": "accepted",
+            "httpStatus": 200
+          }
+        },
+        "gemini": {
+          "model": "gemini-3.5-flash-lite",
+          "changes": 1,
+          "before": {
+            "status": "accepted",
+            "httpStatus": 200
+          },
+          "after": {
+            "status": "accepted",
+            "httpStatus": 200
+          }
+        },
+        "openai-strict": {
+          "model": "gpt-4.1-mini",
+          "changes": 2,
+          "before": {
+            "status": "rejected",
+            "httpStatus": 400,
+            "error": "Invalid schema for function 'probe': In context=(), 'additionalProperties' is required to be supplied and to be false."
+          },
+          "after": {
+            "status": "accepted",
+            "httpStatus": 200
+          }
+        }
+      }
+    }
+  ]
+}

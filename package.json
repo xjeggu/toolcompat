@@ -16,7 +16,9 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "node --test test/*.test.ts",
-    "cli": "node src/cli.ts"
+    "cli": "node src/cli.ts",
+    "matrix": "node scripts/matrix.ts",
+    "site": "node scripts/site.ts"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

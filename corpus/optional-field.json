@@ -1,0 +1,13 @@
+{
+  "id": "optional-field",
+  "title": "Optional field",
+  "description": "An object with an optional property that is missing from required.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": { "type": "string", "description": "User name" },
+      "nickname": { "type": "string", "description": "Optional nickname" }
+    },
+    "required": ["name"]
+  }
+}

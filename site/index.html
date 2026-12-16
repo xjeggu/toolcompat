@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>toolcompat compatibility matrix</title>
+  <style>
+    :root { color-scheme: light dark; --fg: #1b1f24; --muted: #59636e; --bg: #ffffff; --line: #d0d7de; --ok: #1a7f37; --ok-bg: #dafbe1; --bad: #cf222e; --bad-bg: #ffebe9; --head: #f6f8fa; }
+    @media (prefers-color-scheme: dark) {
+      :root { --fg: #e6edf3; --muted: #8b949e; --bg: #0d1117; --line: #30363d; --ok: #3fb950; --ok-bg: #12261e; --bad: #f85149; --bad-bg: #2d1214; --head: #161b22; }
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 2rem 1rem; font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg); }
+    main { max-width: 1100px; margin: 0 auto; }
+    h1 { margin: 0 0 0.25rem; font-size: 1.8rem; }
+    p.lead { margin: 0 0 1rem; color: var(--muted); max-width: 70ch; }
+    .meta { color: var(--muted); font-size: 0.85rem; margin-bottom: 1.5rem; }
+    .table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px; }
+    table { width: 100%; border-collapse: collapse; min-width: 720px; }
+    th, td { padding: 0.7rem 0.8rem; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
+    thead th { background: var(--head); font-size: 0.95rem; }
+    tbody tr:last-child td { border-bottom: none; }
+    th .model { font-weight: 400; color: var(--muted); font-size: 0.75rem; }
+    td.schema { width: 26%; }
+    td.schema .muted, .muted { color: var(--muted); font-size: 0.85rem; }
+    .line { margin-bottom: 0.3rem; }
+    .badge { display: inline-block; padding: 0.05rem 0.45rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
+    .badge.ok { color: var(--ok); background: var(--ok-bg); }
+    .badge.bad { color: var(--bad); background: var(--bad-bg); }
+    .badge.muted { color: var(--muted); background: var(--head); border: 1px solid var(--line); }
+    details { margin: 0.25rem 0 0.35rem; font-size: 0.78rem; }
+    summary { cursor: pointer; color: var(--muted); }
+    details code { display: block; margin-top: 0.25rem; white-space: pre-wrap; word-break: break-word; font-size: 0.75rem; color: var(--muted); }
+    .changes { margin-top: 0.3rem; color: var(--muted); font-size: 0.8rem; }
+    footer { margin-top: 1.5rem; color: var(--muted); font-size: 0.85rem; }
+    a { color: inherit; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>toolcompat compatibility matrix</h1>
+    <p class="lead">Each schema from the corpus is sent to the real provider APIs twice: as written in the original schema and after toolcompat converts it for the target. A check mark means the API accepted the tool definition for a forced tool call. Every result comes from a live request.</p>
+    <div class="meta">36 of 36 converted schemas accepted &middot; generated 2026-12-16T09:56:30.219Z</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Schema</th>
+        <th>Anthropic strict<br><span class="model">claude-haiku-4-5-20251001</span></th>
+        <th>Gemini<br><span class="model">gemini-3.5-flash-lite</span></th>
+        <th>OpenAI strict<br><span class="model">gpt-4.1-mini</span></th>
+          </tr>
+        </thead>
+        <tbody>
+      <tr>
+        <td class="schema">
+          <strong>Open object (additionalProperties: true)</strong>
+          <div class="muted">An object that explicitly allows extra properties.</div>
+        </td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>tools.0.custom: For &#39;object&#39; type, &#39;additionalProperties: true&#39; is not supported. Please set &#39;additionalProperties&#39; to false</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">1 change</div></td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>Invalid JSON payload received. Unknown name &quot;additionalProperties&quot; at &#39;tools[0].function_declarations[0].parameters&#39;: Cannot find field.</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">1 change</div></td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>Invalid schema for function &#39;probe&#39;: In context=(), &#39;additionalProperties&#39; is required to be supplied and to be false.</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">1 change</div></td>
+      </tr>
+      <tr>
+        <td class="schema">
+          <strong>anyOf with a null branch</strong>
+          <div class="muted">A property that is either a string or null, with a description next to anyOf.</div>
+        </td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>tools.0.custom: For &#39;object&#39; type, &#39;additionalProperties&#39; must be explicitly set to false</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">1 change</div></td>
+        <td><div class="line"><span class="badge ok">&#10003; original accepted</span></div><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">2 changes</div></td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>Invalid schema for function &#39;probe&#39;: In context=(), &#39;additionalProperties&#39; is required to be supplied and to be false.</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">1 change</div></td>
+      </tr>
+      <tr>
+        <td class="schema">
+          <strong>const value</strong>
+          <div class="muted">A string property with a fixed const value.</div>
+        </td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>tools.0.custom: For &#39;object&#39; type, &#39;additionalProperties&#39; must be explicitly set to false</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">1 change</div></td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>Invalid JSON payload received. Unknown name &quot;const&quot; at &#39;tools[0].function_declarations[0].parameters.properties[0].value&#39;: Cannot find field.</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">1 change</div></td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>Invalid schema for function &#39;probe&#39;: In context=(), &#39;additionalProperties&#39; is required to be supplied and to be false.</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">1 change</div></td>
+      </tr>
+      <tr>
+        <td class="schema">
+          <strong>Constraints, default and format</strong>
+          <div class="muted">A string with minLength, pattern, default and format, which providers handle differently.</div>
+        </td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>tools.0.custom: For &#39;object&#39; type, &#39;additionalProperties&#39; must be explicitly set to false</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">4 changes</div></td>
+        <td><div class="line"><span class="badge ok">&#10003; original accepted</span></div><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">5 changes</div></td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>Invalid schema for function &#39;probe&#39;: In context=(), &#39;additionalProperties&#39; is required to be supplied and to be false.</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">1 change</div></td>
+      </tr>
+      <tr>
+        <td class="schema">
+          <strong>Free-form object</strong>
+          <div class="muted">An object property without fixed properties.</div>
+        </td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>tools.0.custom: For &#39;object&#39; type, &#39;additionalProperties&#39; must be explicitly set to false</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">3 changes</div></td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>Invalid JSON payload received. Unknown name &quot;additionalProperties&quot; at &#39;tools[0].function_declarations[0].parameters.properties[0].value&#39;: Cannot find field.</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">2 changes</div></td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>Invalid schema for function &#39;probe&#39;: In context=(), &#39;additionalProperties&#39; is required to be supplied and to be false.</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">4 changes</div></td>
+      </tr>
+      <tr>
+        <td class="schema">
+          <strong>Type array with multiple types</strong>
+          <div class="muted">A property typed as [&quot;string&quot;, &quot;number&quot;].</div>
+        </td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>tools.0.custom: For &#39;object&#39; type, &#39;additionalProperties&#39; must be explicitly set to false</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">1 change</div></td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>Invalid JSON payload received. Unknown name &quot;type&quot; at &#39;tools[0].function_declarations[0].parameters.properties[0].value&#39;: Proto field is not repeating, cannot start list.</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">1 change</div></td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>Invalid schema for function &#39;probe&#39;: In context=(), &#39;additionalProperties&#39; is required to be supplied and to be false.</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">1 change</div></td>
+      </tr>
+      <tr>
+        <td class="schema">
+          <strong>Nested object with optional fields</strong>
+          <div class="muted">An optional nested object whose inner property is optional too.</div>
+        </td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>tools.0.custom: For &#39;object&#39; type, &#39;additionalProperties&#39; must be explicitly set to false</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">2 changes</div></td>
+        <td><div class="line"><span class="badge ok">&#10003; original accepted</span></div><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">0 changes</div></td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>Invalid schema for function &#39;probe&#39;: In context=(), &#39;additionalProperties&#39; is required to be supplied and to be false.</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">6 changes</div></td>
+      </tr>
+      <tr>
+        <td class="schema">
+          <strong>Type array with null</strong>
+          <div class="muted">A property typed as [&quot;string&quot;, &quot;null&quot;].</div>
+        </td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>tools.0.custom: For &#39;object&#39; type, &#39;additionalProperties&#39; must be explicitly set to false</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">1 change</div></td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>Invalid JSON payload received. Unknown name &quot;type&quot; at &#39;tools[0].function_declarations[0].parameters.properties[0].value&#39;: Proto field is not repeating, cannot start list.</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">1 change</div></td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>Invalid schema for function &#39;probe&#39;: In context=(), &#39;additionalProperties&#39; is required to be supplied and to be false.</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">1 change</div></td>
+      </tr>
+      <tr>
+        <td class="schema">
+          <strong>oneOf choice</strong>
+          <div class="muted">A property that accepts a string or an integer, described with oneOf.</div>
+        </td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>tools.0.custom: For &#39;object&#39; type, &#39;additionalProperties&#39; must be explicitly set to false</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">2 changes</div></td>
+        <td><div class="line"><span class="badge ok">&#10003; original accepted</span></div><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">2 changes</div></td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>Invalid schema for function &#39;probe&#39;: In context=(), &#39;additionalProperties&#39; is required to be supplied and to be false.</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">2 changes</div></td>
+      </tr>
+      <tr>
+        <td class="schema">
+          <strong>Optional field</strong>
+          <div class="muted">An object with an optional property that is missing from required.</div>
+        </td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>tools.0.custom: For &#39;object&#39; type, &#39;additionalProperties&#39; must be explicitly set to false</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">1 change</div></td>
+        <td><div class="line"><span class="badge ok">&#10003; original accepted</span></div><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">0 changes</div></td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>Invalid schema for function &#39;probe&#39;: In context=(), &#39;additionalProperties&#39; is required to be supplied and to be false.</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">3 changes</div></td>
+      </tr>
+      <tr>
+        <td class="schema">
+          <strong>Local $ref and $defs</strong>
+          <div class="muted">A property that references a definition in $defs, plus a $schema declaration.</div>
+        </td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>tools.0.custom: For &#39;object&#39; type, &#39;additionalProperties&#39; must be explicitly set to false</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">6 changes</div></td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>Invalid JSON payload received. Unknown name &quot;$schema&quot; at &#39;tools[0].function_declarations[0].parameters&#39;: Cannot find field. Invalid JSON payload received. Unknown name &quot;$defs&quot; at &#39;tools[0].function_declarations[0].parameters&#39;: Cannot find field. Invalid JSON payload received. Unknown name &quot;$ref&quot; at &#39;tools[0].function_declarations[0].parameters.properties[0].value&#39;: Cannot find field.</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">4 changes</div></td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>Invalid schema for function &#39;probe&#39;: In context=(), &#39;additionalProperties&#39; is required to be supplied and to be false.</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">6 changes</div></td>
+      </tr>
+      <tr>
+        <td class="schema">
+          <strong>Format not supported by strict tools</strong>
+          <div class="muted">A string with the uri-template format, which Anthropic strict tools do not support.</div>
+        </td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>tools.0.custom: For &#39;object&#39; type, &#39;additionalProperties&#39; must be explicitly set to false</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">2 changes</div></td>
+        <td><div class="line"><span class="badge ok">&#10003; original accepted</span></div><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">1 change</div></td>
+        <td><div class="line"><span class="badge bad">&#10007; original rejected</span></div><details><summary>error</summary><code>Invalid schema for function &#39;probe&#39;: In context=(), &#39;additionalProperties&#39; is required to be supplied and to be false.</code></details><div class="line"><span class="badge ok">&#10003; converted accepted</span></div><div class="changes">2 changes</div></td>
+      </tr>
+        </tbody>
+      </table>
+    </div>
+    <footer>Generated by <a href="https://github.com/xjeggu/toolcompat">toolcompat</a> against the live APIs.</footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "id": "unsupported-format",
+  "title": "Format not supported by strict tools",
+  "description": "A string with the uri-template format, which Anthropic strict tools do not support.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "template": {
+        "type": "string",
+        "description": "URI template",
+        "format": "uri-template"
+      }
+    },
+    "required": ["template"]
+  }
+}

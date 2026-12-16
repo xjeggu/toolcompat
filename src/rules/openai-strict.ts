@@ -1,9 +1,21 @@
 import type { JsonSchema } from "../types.ts";
 import { SchemaConversionError } from "../types.ts";
 import { dereference } from "../deref.ts";
-import { childPath, cloneJson, isPlainObject, Reporter } from "../util.ts";
+import { appendDescription, childPath, cloneJson, isPlainObject, Reporter } from "../util.ts";
 
 const REMOVED_KEYWORDS = ["$schema", "$id", "$comment"];
+
+const SUPPORTED_FORMATS = new Set([
+  "date-time",
+  "time",
+  "date",
+  "duration",
+  "email",
+  "hostname",
+  "ipv4",
+  "ipv6",
+  "uuid",
+]);
 
 export function convertOpenAIStrictSchema(input: JsonSchema, report: Reporter): JsonSchema {
   const resolved = dereference(cloneJson(input), report);
@@ -36,6 +48,18 @@ function convertNode(node: unknown, path: string, report: Reporter): unknown {
     }
   }
 
+  if (typeof s.format === "string" && !SUPPORTED_FORMATS.has(s.format)) {
+    const format = s.format;
+    delete s.format;
+    appendDescription(s, `format: ${JSON.stringify(format)}`);
+    report.add(
+      path,
+      "move-format-to-description",
+      "moved-to-description",
+      `Moved unsupported format "${format}" into the description.`,
+    );
+  }
+
   const originalRequired = new Set<string>(
     Array.isArray(s.required)
       ? (s.required as unknown[]).filter((v): v is string => typeof v === "string")
@@ -51,6 +75,18 @@ function convertNode(node: unknown, path: string, report: Reporter): unknown {
         convertNode(branch, `${path}.${keyword}[${index}]`, report),
       );
     }
+  }
+  if (Array.isArray(s.oneOf)) {
+    const branches = s.oneOf as unknown[];
+    delete s.oneOf;
+    const existing = Array.isArray(s.anyOf) ? (s.anyOf as unknown[]) : [];
+    s.anyOf = [...existing, ...branches];
+    report.add(
+      path,
+      "oneOf-to-anyOf",
+      "rewritten",
+      "Converted oneOf to anyOf; OpenAI strict mode does not permit oneOf.",
+    );
   }
 
   if (isPlainObject(s.properties)) {

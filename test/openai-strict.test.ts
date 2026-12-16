@@ -74,6 +74,38 @@ test("openai-strict: recurses into nested objects, refs and optional anyOf", () 
   });
 });
 
+test("openai-strict: converts oneOf to anyOf and moves unsupported formats into description", () => {
+  const input: JsonSchema = {
+    type: "object",
+    properties: {
+      id: { oneOf: [{ type: "string" }, { type: "integer" }] },
+      template: { type: "string", format: "uri-template", description: "URI template" },
+      link: { type: "string", format: "uri" },
+      mail: { type: "string", format: "email" },
+      tag: { type: "string", format: "uuid" },
+    },
+    required: ["id", "template", "link", "mail", "tag"],
+  };
+
+  const { schema, changes } = convertSchema(input, "openai-strict");
+  const props = schema.properties as Record<string, JsonSchema>;
+  assert.deepEqual(props.id, {
+    anyOf: [{ type: "string" }, { type: "integer" }],
+  });
+  assert.deepEqual(props.template, {
+    type: "string",
+    description: 'URI template (format: "uri-template")',
+  });
+  assert.deepEqual(props.link, {
+    type: "string",
+    description: 'format: "uri"',
+  });
+  assert.deepEqual(props.mail, { type: "string", format: "email" });
+  assert.deepEqual(props.tag, { type: "string", format: "uuid" });
+  assert.ok(hasRule(changes, "oneOf-to-anyOf"));
+  assert.ok(hasRule(changes, "move-format-to-description"));
+});
+
 test("openai-strict: leaves non-object schemas without additionalProperties", () => {
   const input: JsonSchema = {
     $schema: "https://json-schema.org/draft/2020-12/schema",

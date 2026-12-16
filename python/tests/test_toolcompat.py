@@ -179,6 +179,31 @@ class OpenAIStrictTests(unittest.TestCase):
         self.assertTrue(has_rule(result["changes"], "required-all-properties"))
         self.assertTrue(has_rule(result["changes"], "optional-nullable"))
 
+    def test_converts_oneof_and_moves_unsupported_formats(self) -> None:
+        schema = {
+            "type": "object",
+            "properties": {
+                "id": {"oneOf": [{"type": "string"}, {"type": "integer"}]},
+                "template": {"type": "string", "format": "uri-template", "description": "URI template"},
+                "link": {"type": "string", "format": "uri"},
+                "mail": {"type": "string", "format": "email"},
+                "tag": {"type": "string", "format": "uuid"},
+            },
+            "required": ["id", "template", "link", "mail", "tag"],
+        }
+        result = convert_schema(schema, "openai-strict")
+        props = result["schema"]["properties"]
+        self.assertEqual(props["id"], {"anyOf": [{"type": "string"}, {"type": "integer"}]})
+        self.assertEqual(
+            props["template"],
+            {"type": "string", "description": 'URI template (format: "uri-template")'},
+        )
+        self.assertEqual(props["link"], {"type": "string", "description": 'format: "uri"'})
+        self.assertEqual(props["mail"], {"type": "string", "format": "email"})
+        self.assertEqual(props["tag"], {"type": "string", "format": "uuid"})
+        self.assertTrue(has_rule(result["changes"], "oneOf-to-anyOf"))
+        self.assertTrue(has_rule(result["changes"], "move-format-to-description"))
+
     def test_wraps_untyped_optional_and_rejects_invalid_input(self) -> None:
         schema = {
             "type": "object",

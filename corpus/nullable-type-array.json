@@ -1,0 +1,15 @@
+{
+  "id": "nullable-type-array",
+  "title": "Type array with null",
+  "description": "A property typed as [\"string\", \"null\"].",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "nickname": {
+        "type": ["string", "null"],
+        "description": "Optional nickname"
+      }
+    },
+    "required": ["nickname"]
+  }
+}

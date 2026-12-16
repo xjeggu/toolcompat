@@ -1,0 +1,16 @@
+{
+  "id": "empty-object",
+  "title": "Free-form object",
+  "description": "An object property without fixed properties.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "meta": {
+        "type": "object",
+        "description": "Freeform metadata",
+        "additionalProperties": true
+      }
+    },
+    "required": ["meta"]
+  }
+}

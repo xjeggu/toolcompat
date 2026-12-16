@@ -1,0 +1,13 @@
+{
+  "id": "additional-properties",
+  "title": "Open object (additionalProperties: true)",
+  "description": "An object that explicitly allows extra properties.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": { "type": "string", "description": "User name" }
+    },
+    "required": ["name"],
+    "additionalProperties": true
+  }
+}

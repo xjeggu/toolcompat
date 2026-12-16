@@ -1,0 +1,21 @@
+{
+  "id": "nested-optional",
+  "title": "Nested object with optional fields",
+  "description": "An optional nested object whose inner property is optional too.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": { "type": "string", "description": "User name" },
+      "details": {
+        "type": "object",
+        "description": "Optional details",
+        "properties": {
+          "age": { "type": "integer", "description": "Age in years" },
+          "city": { "type": "string", "description": "City name" }
+        },
+        "required": ["age"]
+      }
+    },
+    "required": ["name"]
+  }
+}

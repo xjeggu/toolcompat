@@ -1,0 +1,16 @@
+{
+  "id": "const-single-value",
+  "title": "const value",
+  "description": "A string property with a fixed const value.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "role": {
+        "type": "string",
+        "const": "user",
+        "description": "Fixed role"
+      }
+    },
+    "required": ["role"]
+  }
+}
