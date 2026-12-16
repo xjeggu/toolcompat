@@ -78,5 +78,5 @@ test("cli: prints help and version", () => {
 
   const version = runCli(["--version"]);
   assert.equal(version.status, 0);
-  assert.equal(version.stdout.trim(), "0.1.0");
+  assert.equal(version.stdout.trim(), "0.2.0");
 });

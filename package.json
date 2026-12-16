@@ -1,6 +1,6 @@
 {
   "name": "toolcompat",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "One JSON Schema for every LLM provider.",
   "type": "module",
   "license": "MIT",
@@ -8,17 +8,29 @@
     "node": ">=22.18"
   },
   "exports": {
-    ".": "./src/index.ts"
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
   },
   "bin": {
-    "toolcompat": "./src/cli.ts"
+    "toolcompat": "./dist/cli.js"
   },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
   "scripts": {
+    "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
     "test": "node --test test/*.test.ts",
     "cli": "node src/cli.ts",
     "matrix": "node scripts/matrix.ts",
-    "site": "node scripts/site.ts"
+    "site": "node scripts/site.ts",
+    "prepack": "npm run build"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

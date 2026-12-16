@@ -2,7 +2,7 @@
 
 **One JSON Schema for every LLM provider.** Write your tool / function-calling schema once and use it with OpenAI (strict mode), Gemini (Google AI and Vertex), Anthropic and MCP, without the 400 errors.
 
-> Status: early development (v0.1.0). Nothing is published to npm or PyPI yet.
+> Status: early development (v0.2.0). Nothing is published to npm or PyPI yet.
 
 ## The problem
 
