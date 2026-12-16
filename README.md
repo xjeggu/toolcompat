@@ -2,7 +2,7 @@
 
 **One JSON Schema for every LLM provider.** Write your tool / function-calling schema once and use it with OpenAI (strict mode), Gemini (Google AI and Vertex), Anthropic and MCP, without the 400 errors.
 
-> Status: early development (v0.2.0). Nothing is published to npm or PyPI yet.
+> Status: early development (v0.2.0).
 
 ## The problem
 
@@ -31,6 +31,13 @@ So schemas from MCP servers, Pydantic or Zod break as soon as you switch models,
 - [x] MCP adapter
 - [x] Compatibility matrix site, verified against the real APIs
 - [x] Anthropic strict tool target
+
+## Install
+
+```sh
+npm install toolcompat   # TypeScript / JavaScript, Node >= 22.18, includes the CLI
+pip install toolcompat   # Python >= 3.10
+```
 
 ## Usage
 
@@ -97,6 +104,7 @@ Requires Node >= 22.18 (runs TypeScript natively).
 npm install
 npm test
 npm run typecheck
+npm run build   # compiles src/ to dist/ (runs automatically before npm pack/publish)
 node src/cli.ts --help
 ```
 
