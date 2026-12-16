@@ -8,6 +8,7 @@
 - MCP adapter (`convertMcpTools`) for OpenAI strict and Gemini.
 - Python package with the same rules, mapping and tests.
 - Anthropic strict tool target (TypeScript and Python, also in the MCP adapter): moves constraints that strict tools do not enforce into descriptions, sets `additionalProperties: false`, converts `oneOf` to `anyOf`, and requires an object root.
+- Schema corpus (`corpus/`), live API verification script (`npm run matrix`) and generated compatibility matrix page (`npm run site`, `site/index.html`), deployed to GitHub Pages by `.github/workflows/matrix.yml`.
 
 ## v0.1.0 (2026-12-14)
 

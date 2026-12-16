@@ -29,7 +29,7 @@ So schemas from MCP servers, Pydantic or Zod break as soon as you switch models,
 - [x] CLI
 - [x] Python package from the same rules
 - [x] MCP adapter
-- [ ] Compatibility matrix site, verified against the real APIs
+- [x] Compatibility matrix site, verified against the real APIs
 - [x] Anthropic strict tool target
 
 ## Usage
@@ -66,6 +66,17 @@ toolcompat map result.json schema.json
 ```
 
 Use `-` as the file name to read from stdin.
+
+### Verified compatibility matrix
+
+The site at <https://xjeggu.github.io/toolcompat/> shows which corpus schemas the real provider APIs accept before and after conversion. Each schema is sent twice per provider as a tool definition for a forced tool call.
+
+```sh
+npm run matrix   # probes the APIs, writes site/matrix.json (needs API keys)
+npm run site     # builds site/index.html from site/matrix.json
+```
+
+The matrix script reads `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` and `GEMINI_API_KEY` from the environment or a local `.env` file. Set `OPENAI_MODEL`, `ANTHROPIC_MODEL` and `GEMINI_MODEL` to override the default cheap models. The GitHub Actions workflow `.github/workflows/matrix.yml` uses the same values from repository secrets and deploys the page to GitHub Pages.
 
 ### Python
 

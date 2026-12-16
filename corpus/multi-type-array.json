@@ -1,0 +1,15 @@
+{
+  "id": "multi-type-array",
+  "title": "Type array with multiple types",
+  "description": "A property typed as [\"string\", \"number\"].",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "value": {
+        "type": ["string", "number"],
+        "description": "Text or number"
+      }
+    },
+    "required": ["value"]
+  }
+}

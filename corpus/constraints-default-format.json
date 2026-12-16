@@ -1,0 +1,20 @@
+{
+  "id": "constraints-default-format",
+  "title": "Constraints, default and format",
+  "description": "A string with minLength, pattern, default and format, which providers handle differently.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "name": {
+        "type": "string",
+        "description": "User name",
+        "minLength": 1,
+        "maxLength": 50,
+        "pattern": "^[a-z]+$",
+        "default": "bob",
+        "format": "uuid"
+      }
+    },
+    "required": ["name"]
+  }
+}

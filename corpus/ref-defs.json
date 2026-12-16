@@ -1,0 +1,22 @@
+{
+  "id": "ref-defs",
+  "title": "Local $ref and $defs",
+  "description": "A property that references a definition in $defs, plus a $schema declaration.",
+  "schema": {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$defs": {
+      "Address": {
+        "type": "object",
+        "properties": {
+          "city": { "type": "string", "description": "City name" }
+        },
+        "required": ["city"]
+      }
+    },
+    "type": "object",
+    "properties": {
+      "address": { "$ref": "#/$defs/Address", "description": "Postal address" }
+    },
+    "required": ["address"]
+  }
+}
