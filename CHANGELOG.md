@@ -7,6 +7,7 @@
 - CLI with `check`, `convert` and `map` commands.
 - MCP adapter (`convertMcpTools`) for OpenAI strict and Gemini.
 - Python package with the same rules, mapping and tests.
+- Anthropic strict tool target (TypeScript and Python, also in the MCP adapter): moves constraints that strict tools do not enforce into descriptions, sets `additionalProperties: false`, converts `oneOf` to `anyOf`, and requires an object root.
 
 ## v0.1.0 (2026-12-14)
 

@@ -6,7 +6,7 @@ from typing import Any
 JsonSchema = dict[str, Any]
 Target = str
 
-TARGETS: tuple[Target, ...] = ("gemini", "openai-strict")
+TARGETS: tuple[Target, ...] = ("anthropic", "gemini", "openai-strict")
 
 
 class SchemaConversionError(Exception):

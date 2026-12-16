@@ -1,6 +1,6 @@
 export type JsonSchema = Record<string, unknown>;
 
-export type Target = "gemini" | "openai-strict";
+export type Target = "anthropic" | "gemini" | "openai-strict";
 
 export type ChangeAction = "added" | "removed" | "rewritten" | "moved-to-description";
 

@@ -14,6 +14,7 @@ export interface McpTool {
 /**
  * Converts MCP tool definitions into provider tool definitions.
  *
+ * - `anthropic`: returns Messages API tool objects with `input_schema` and `strict: true`.
  * - `gemini`: returns function declarations for `tools[].functionDeclarations`.
  * - `openai-strict`: returns chat completion tool objects with `strict: true`.
  */
@@ -68,6 +69,16 @@ function toProviderTool(tool: McpTool, parameters: JsonSchema, target: Target): 
       out.description = description;
     }
     out.parameters = parameters;
+    return out;
+  }
+
+  if (target === "anthropic") {
+    const out: JsonSchema = { name: tool.name };
+    if (description !== undefined) {
+      out.description = description;
+    }
+    out.input_schema = parameters;
+    out.strict = true;
     return out;
   }
 

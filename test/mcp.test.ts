@@ -69,6 +69,27 @@ test("mcp: converts tools to Gemini function declarations", () => {
   assert.ok(hasRule(changes, "move-default-to-description"));
 });
 
+test("mcp: converts tools to Anthropic tool definitions", () => {
+  const { tools: converted, changes } = convertMcpTools(tools, "anthropic");
+  assert.deepEqual(converted, [
+    {
+      name: "get_weather",
+      description: "Get the weather for a city",
+      strict: true,
+      input_schema: {
+        type: "object",
+        additionalProperties: false,
+        required: ["city"],
+        properties: {
+          city: { type: "string", default: "Berlin" },
+          units: { type: "string", enum: ["celsius", "fahrenheit"] },
+        },
+      },
+    },
+  ]);
+  assert.ok(hasRule(changes, "additionalProperties-false"));
+});
+
 test("mcp: rejects invalid tool lists", () => {
   assert.throws(
     () => convertMcpTools([{ name: "", inputSchema: {} }], "gemini"),

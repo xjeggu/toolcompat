@@ -10,7 +10,7 @@ Each provider accepts a different subset of JSON Schema:
 
 - **Gemini** rejects `anyOf` next to other keywords, `$ref`/`$defs`, type arrays like `["string", "null"]`, `default` values and empty objects, and Google AI and Vertex differ from each other.
 - **OpenAI strict mode** requires `additionalProperties: false`, every property in `required`, and optional fields expressed as nullable.
-- **Anthropic** is permissive, but not identical.
+- **Anthropic** strict tools require `additionalProperties: false`, reject top-level combinators, and do not enforce numeric, string or array constraints.
 
 So schemas from MCP servers, Pydantic or Zod break as soon as you switch models, and every framework ships its own partial patch.
 
@@ -30,7 +30,7 @@ So schemas from MCP servers, Pydantic or Zod break as soon as you switch models,
 - [x] Python package from the same rules
 - [x] MCP adapter
 - [ ] Compatibility matrix site, verified against the real APIs
-- [ ] More targets (Anthropic)
+- [x] Anthropic strict tool target
 
 ## Usage
 
@@ -52,9 +52,10 @@ import { convertMcpTools } from "toolcompat";
 const { tools, changes } = convertMcpTools(mcpTools, "openai-strict");
 // tools: OpenAI chat completion tool objects with strict: true
 // For "gemini": function declarations for tools[].functionDeclarations
+// For "anthropic": Messages API tool objects with input_schema and strict: true
 ```
 
-Supported targets: `gemini`, `openai-strict`.
+Supported targets: `anthropic`, `gemini`, `openai-strict`.
 
 ### CLI
 

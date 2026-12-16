@@ -1,10 +1,11 @@
 import type { ConversionResult, JsonSchema, Target } from "./types.ts";
 import { SchemaConversionError } from "./types.ts";
 import { cloneJson, isPlainObject, Reporter } from "./util.ts";
+import { convertAnthropicSchema } from "./rules/anthropic.ts";
 import { convertGeminiSchema } from "./rules/gemini.ts";
 import { convertOpenAIStrictSchema } from "./rules/openai-strict.ts";
 
-export const TARGETS: readonly Target[] = ["gemini", "openai-strict"];
+export const TARGETS: readonly Target[] = ["anthropic", "gemini", "openai-strict"];
 
 export function convertSchema(schema: JsonSchema, target: Target): ConversionResult {
   if (!isPlainObject(schema)) {
@@ -15,6 +16,9 @@ export function convertSchema(schema: JsonSchema, target: Target): ConversionRes
   let output: JsonSchema;
 
   switch (target) {
+    case "anthropic":
+      output = convertAnthropicSchema(input, report);
+      break;
     case "gemini":
       output = convertGeminiSchema(input, report);
       break;

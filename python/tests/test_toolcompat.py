@@ -195,6 +195,123 @@ class OpenAIStrictTests(unittest.TestCase):
             convert_schema("not a schema", "openai-strict")
 
 
+class AnthropicTests(unittest.TestCase):
+    def test_moves_unsupported_constraints_and_formats(self) -> None:
+        schema = {
+            "$schema": "https://json-schema.org/draft/2020-12/schema",
+            "type": "object",
+            "properties": {
+                "name": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^[a-z]+$",
+                    "format": "uri-template",
+                    "description": "User name",
+                },
+                "age": {"type": "integer", "minimum": 0, "maximum": 120},
+            },
+            "required": ["name"],
+            "additionalProperties": False,
+        }
+        result = convert_schema(schema, "anthropic")
+        self.assertNotIn("$schema", result["schema"])
+        props = result["schema"]["properties"]
+        self.assertEqual(
+            props["name"],
+            {
+                "type": "string",
+                "description": 'User name (minLength: 1) (pattern: "^[a-z]+$") (format: "uri-template")',
+            },
+        )
+        self.assertEqual(
+            props["age"],
+            {"type": "integer", "description": "minimum: 0 (maximum: 120)"},
+        )
+        self.assertTrue(has_rule(result["changes"], "move-constraint-to-description"))
+        self.assertTrue(has_rule(result["changes"], "move-format-to-description"))
+
+    def test_enforces_objects_and_converts_oneof(self) -> None:
+        schema = {
+            "type": "object",
+            "properties": {
+                "id": {"oneOf": [{"type": "string"}, {"type": "integer"}]},
+                "nested": {
+                    "type": "object",
+                    "properties": {"flag": {"type": "boolean"}},
+                },
+                "free": {"type": "object"},
+                "nullable": {"type": ["string", "null"]},
+            },
+            "required": ["id"],
+            "additionalProperties": True,
+        }
+        result = convert_schema(schema, "anthropic")
+        props = result["schema"]["properties"]
+        self.assertEqual(props["id"], {"anyOf": [{"type": "string"}, {"type": "integer"}]})
+        self.assertEqual(
+            props["nested"],
+            {
+                "type": "object",
+                "properties": {"flag": {"type": "boolean"}},
+                "additionalProperties": False,
+            },
+        )
+        self.assertEqual(
+            props["free"],
+            {"type": "object", "properties": {}, "additionalProperties": False},
+        )
+        self.assertEqual(props["nullable"], {"type": ["string", "null"]})
+        self.assertFalse(result["schema"]["additionalProperties"])
+        self.assertTrue(has_rule(result["changes"], "oneOf-to-anyOf"))
+        self.assertTrue(has_rule(result["changes"], "additionalProperties-false"))
+
+    def test_adds_root_object_type_and_rejects_bad_roots(self) -> None:
+        schema = {"properties": {"name": {"type": "string"}}, "required": ["name"]}
+        result = convert_schema(schema, "anthropic")
+        self.assertEqual(
+            result["schema"],
+            {
+                "type": "object",
+                "properties": {"name": {"type": "string"}},
+                "required": ["name"],
+                "additionalProperties": False,
+            },
+        )
+        self.assertTrue(has_rule(result["changes"], "root-object-type"))
+        with self.assertRaisesRegex(SchemaConversionError, "object schema at the root"):
+            convert_schema({"type": "string"}, "anthropic")
+        with self.assertRaisesRegex(SchemaConversionError, 'does not support "anyOf"'):
+            convert_schema({"anyOf": [{"type": "object"}, {"type": "object"}]}, "anthropic")
+
+    def test_inlines_refs_and_does_not_mutate_input(self) -> None:
+        schema = {
+            "$defs": {
+                "Address": {
+                    "type": "object",
+                    "properties": {"city": {"type": "string", "minLength": 1}},
+                    "required": ["city"],
+                }
+            },
+            "type": "object",
+            "properties": {"address": {"$ref": "#/$defs/Address"}},
+            "required": ["address"],
+        }
+        snapshot = copy.deepcopy(schema)
+        result = convert_schema(schema, "anthropic")
+        self.assertEqual(schema, snapshot)
+        self.assertNotIn("$defs", result["schema"])
+        self.assertEqual(
+            result["schema"]["properties"]["address"],
+            {
+                "type": "object",
+                "properties": {"city": {"type": "string", "description": "minLength: 1"}},
+                "required": ["city"],
+                "additionalProperties": False,
+            },
+        )
+        self.assertTrue(has_rule(result["changes"], "dereference-$ref"))
+
+
 class MapTests(unittest.TestCase):
     def test_removes_null_optional_properties(self) -> None:
         original = {

@@ -4,6 +4,7 @@ from typing import Any
 
 from ._types import TARGETS, JsonSchema, SchemaConversionError, Target
 from ._util import Reporter, clone_json, is_plain_object
+from .rules.anthropic import convert_anthropic_schema
 from .rules.gemini import convert_gemini_schema
 from .rules.openai_strict import convert_openai_strict_schema
 
@@ -18,7 +19,9 @@ def convert_schema(schema: Any, target: Target) -> dict[str, Any]:
     report = Reporter()
     source = clone_json(schema)
 
-    if target == "gemini":
+    if target == "anthropic":
+        output = convert_anthropic_schema(source, report)
+    elif target == "gemini":
         output = convert_gemini_schema(source, report)
     elif target == "openai-strict":
         output = convert_openai_strict_schema(source, report)
