@@ -33,7 +33,7 @@
     }
   },
   "bin": {
-    "toolcompat": "./dist/cli.js"
+    "toolcompat": "dist/cli.js"
   },
   "files": [
     "dist",
