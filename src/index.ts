@@ -1,4 +1,5 @@
 export { convertSchema, TARGETS } from "./convert.ts";
+export { mapResultToOriginal } from "./map.ts";
 export type {
   Change,
   ChangeAction,

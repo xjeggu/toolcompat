@@ -25,7 +25,7 @@ So schemas from MCP servers, Pydantic or Zod break as soon as you switch models,
 ## Roadmap
 
 - [x] Rule engine and test corpus (TypeScript): Gemini and OpenAI strict first
-- [ ] Mapping results back to the original shape
+- [x] Mapping results back to the original shape
 - [ ] CLI
 - [ ] Python package from the same rules
 - [ ] Compatibility matrix site, verified against the real APIs
@@ -34,10 +34,13 @@ So schemas from MCP servers, Pydantic or Zod break as soon as you switch models,
 ## Usage
 
 ```ts
-import { convertSchema } from "toolcompat";
+import { convertSchema, mapResultToOriginal } from "toolcompat";
 
 const { schema, changes } = convertSchema(mySchema, "gemini");
 // schema: valid for Gemini, changes: list of every rewrite
+
+// Map a provider result back: optional fields that came back as null are removed.
+const restored = mapResultToOriginal(result, mySchema);
 ```
 
 Supported targets: `gemini`, `openai-strict`.
