@@ -1,13 +1,34 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "toolcompat"
-version = "0.1.0"
+version = "0.2.0"
 description = "One JSON Schema for every LLM provider."
+readme = "README.md"
 requires-python = ">=3.10"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
+keywords = ["json-schema", "llm", "function-calling", "tool-calling", "openai", "gemini", "anthropic", "mcp"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Topic :: Software Development :: Libraries",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/xjeggu/toolcompat"
+Repository = "https://github.com/xjeggu/toolcompat"
+Issues = "https://github.com/xjeggu/toolcompat/issues"
+"Compatibility matrix" = "https://xjeggu.github.io/toolcompat/"
+Changelog = "https://github.com/xjeggu/toolcompat/blob/main/CHANGELOG.md"
 
 [tool.setuptools.packages.find]
 include = ["toolcompat*"]
+
+[tool.setuptools.package-data]
+toolcompat = ["py.typed"]
