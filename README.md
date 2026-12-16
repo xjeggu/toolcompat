@@ -26,10 +26,11 @@ So schemas from MCP servers, Pydantic or Zod break as soon as you switch models,
 
 - [x] Rule engine and test corpus (TypeScript): Gemini and OpenAI strict first
 - [x] Mapping results back to the original shape
-- [ ] CLI
-- [ ] Python package from the same rules
+- [x] CLI
+- [x] Python package from the same rules
+- [x] MCP adapter
 - [ ] Compatibility matrix site, verified against the real APIs
-- [ ] MCP adapter
+- [ ] More targets (Anthropic)
 
 ## Usage
 
@@ -43,7 +44,38 @@ const { schema, changes } = convertSchema(mySchema, "gemini");
 const restored = mapResultToOriginal(result, mySchema);
 ```
 
+MCP tools can be converted in one call:
+
+```ts
+import { convertMcpTools } from "toolcompat";
+
+const { tools, changes } = convertMcpTools(mcpTools, "openai-strict");
+// tools: OpenAI chat completion tool objects with strict: true
+// For "gemini": function declarations for tools[].functionDeclarations
+```
+
 Supported targets: `gemini`, `openai-strict`.
+
+### CLI
+
+```sh
+toolcompat check schema.json --target gemini
+toolcompat convert schema.json --target openai-strict
+toolcompat map result.json schema.json
+```
+
+Use `-` as the file name to read from stdin.
+
+### Python
+
+```python
+from toolcompat import convert_schema, map_result_to_original
+
+result = convert_schema(my_schema, "gemini")
+schema = result["schema"]
+changes = result["changes"]
+restored = map_result_to_original(response, my_schema)
+```
 
 ## Development
 
@@ -53,6 +85,13 @@ Requires Node >= 22.18 (runs TypeScript natively).
 npm install
 npm test
 npm run typecheck
+node src/cli.ts --help
+```
+
+Python (>= 3.10):
+
+```sh
+PYTHONPATH=python python3 -m unittest discover -s python/tests
 ```
 
 ## Contributing
